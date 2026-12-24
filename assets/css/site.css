@@ -46,7 +46,7 @@
   --rule: rgba(255, 255, 255, 0.2);
   --rule-soft: rgba(255, 255, 255, 0.14);
 
-  /* 只用在「狀態」：目前的職位、Now 的更新點。不拿來當裝飾 */
+  /* 只用來標示目前的職位，不拿來當裝飾 */
   --status: oklch(0.78 0.11 150);
 
   /* 分欄線的位置。背景漸層的硬切點、左欄右邊框、霧面左緣三者都綁這一個值，
@@ -124,7 +124,7 @@ img {
 
    每個雙語字串是兩個相鄰的 .lang 元素，各自帶自己的 lang 屬性。
    有 JS 時只顯示目前語系；沒有 JS 時兩個語系並陳（中間補一個分隔點），
-   所有內容仍然讀得到——這就是取代 noscript.css 的退路。
+   所有內容仍然讀得到。
 
    切換的鉤子是 .lang 這個 class，不是單純的 [lang]：英文段落裡引用的
    中文書名同樣會帶 lang="zh-TW"，那種字不該被切換機制藏起來。
@@ -343,7 +343,7 @@ html:not(.js) .colophon__note .lang[lang="zh-TW"]::before {
   padding: 0 72px;
 }
 
-/* 編號由可見的列計算，不寫死：Now 沒有資料時整列不存在，後面幾列自動遞補 */
+/* 編號由列數算出，增刪目錄列時不用改 */
 .index__list {
   counter-reset: idx;
 }
@@ -507,20 +507,11 @@ html:not(.js) .colophon__note .lang[lang="zh-TW"]::before {
    - 沒有 JS：所有段落依序排在首頁下方（基礎樣式就是這個版面）
    - 有 JS：段落收進右側抽屜，一次只開一個
 
-   基礎樣式寫無 JS 的版面、把抽屜放在 .drawer-ready 之後，是刻意的方向：
-   讓退路成為預設值，而不是用 <noscript> 去反向覆蓋一份假設有 JS 的樣式。
+   無 JS 的版面是預設值，抽屜是加上去的。
    ======================================== */
 
-/*
- * 抽屜的規則全部掛在 .drawer-ready 之下，不是 .js。
- *
- * .js 由 <head> 的 inline script 加上，只代表「瀏覽器會跑 JS」；
- * .drawer-ready 由 main.js 在 init() 成功之後才加，代表「抽屜真的動得了」。
- * 這個差別很重要：如果把藏段落的規則掛在 .js 上，main.js 一旦載不到、
- * 解析失敗或在 init() 裡丟例外，段落就會被藏起來而且沒人把它放回來，
- * 使用者看到的是一個完全沒有內容的頁面——比沒有 JS 還糟。
- * 用正面確認（成功才啟用）而不是偵測失敗，三種失敗情境都涵蓋。
- */
+/* 抽屜的規則都掛在 .drawer-ready 之下，不是 .js：前者代表 main.js 真的啟動了。
+   啟動失敗時段落才不會被藏起來、沒人放回來 */
 
 /* 只有抽屜版面才有意義的互動元件（抽屜頁首、關閉鈕、遮罩） */
 html:not(.drawer-ready) .js-only {
@@ -558,16 +549,6 @@ html:not(.drawer-ready) .js-only {
   color: var(--ink-3);
 }
 
-.panel__fallback {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--ink-4);
-}
-
-.panel__fallback a {
-  border-bottom: 1px solid var(--rule);
-}
-
 /* ---------- Entries ---------- */
 
 .entry,
@@ -593,64 +574,6 @@ html:not(.drawer-ready) .js-only {
   font-size: 14px;
   line-height: 1.6;
   color: var(--ink-4);
-}
-
-/* ---------- Now ---------- */
-
-/*
- * Now 沒有內容時，目錄列與 <section> 都不存在於 HTML——不是藏起來。
- * 編號由 CSS counter 算，所以後面幾列會自動遞補；JS 的鍵盤對應與抽屜的
- * 上一段 / 下一段也都從可見的列算出來，不需要任何特判。
- * 要補內容時照 CLAUDE.md 的樣板把兩塊一起加回來。
- */
-
-.now__updated {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: normal;
-  color: var(--ink-4);
-}
-
-/* 狀態色只用在這裡與時間軸的目前職位，不當裝飾 */
-.now__updated::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--status);
-}
-
-.now__block {
-  display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 20px;
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule-soft);
-}
-
-.now__label {
-  padding-top: 4px;
-  font-size: 12px;
-  line-height: normal;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-}
-
-.now__text p + p {
-  margin-top: 12px;
-}
-
-@media (max-width: 736px) {
-  .now__block {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
 }
 
 /* ---------- Timeline（About / Experience） ---------- */
