@@ -930,8 +930,9 @@ html.drawer-ready .panel[data-open] {
   }
 }
 
-/* 分頁的內容區自己可以聚焦（tabindex="0"），焦點框不要貼著文字 */
-.group:focus-visible {
+/* 內容區自己可以聚焦（tabindex="0"），焦點框要畫在裡面才不會被裁掉 */
+.group:focus-visible,
+.panel__body:focus-visible {
   outline-offset: -2px;
 }
 
