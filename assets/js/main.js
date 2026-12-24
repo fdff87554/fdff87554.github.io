@@ -291,11 +291,12 @@ history.scrollRestoration = "manual";
 
 // index.html never has these attributes; content-parity-test.sh checks that
 function undoStart() {
-  for (const name of ["hidden", "inert", "aria-modal"]) {
+  for (const name of ["hidden", "inert", "aria-modal", "aria-keyshortcuts"]) {
     for (const el of document.querySelectorAll(`[${name}]`)) {
       el.removeAttribute(name);
     }
   }
+  drawerRows.forEach(({ section }) => section.removeAttribute("role"));
   root.classList.remove("drawer-open");
 }
 
