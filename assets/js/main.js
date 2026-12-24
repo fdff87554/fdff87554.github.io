@@ -206,7 +206,7 @@ function applyLang(lang) {
 
 /**
  * 編號、快捷鍵與頁尾提示都從「目前看得到的列」算出來，不寫死：
- * Now 沒有資料時整列不存在，GitHub 與文章自動遞補成 04 / 05。
+ * Now 沒有資料時整列不存在，文章自動遞補成 04。
  */
 function syncIndex() {
   const visible = visibleRows();
