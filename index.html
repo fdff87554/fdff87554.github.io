@@ -10,18 +10,19 @@
     />
     <link
       rel="preload"
-      href="assets/fonts/maple-mono-nf-cn-regular.woff2"
+      href="assets/fonts/plus-jakarta-sans.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="assets/fonts/maple-mono-nf-cn-semibold.woff2"
+      href="assets/fonts/noto-sans-tc.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/site.css" />
     <!--
       Flags JS support and resolves the language before first paint.
@@ -55,389 +56,307 @@
         root.classList.add("js");
       })();
     </script>
+    <script src="assets/js/main.js" defer></script>
   </head>
 
   <body>
-    <!-- Four backdrop layers, bottom to top: photo, sweep, foot, frost -->
-    <div class="backdrop" aria-hidden="true">
-      <div class="backdrop__photo"></div>
-      <div class="backdrop__sweep"></div>
-      <div class="backdrop__foot"></div>
-      <div class="backdrop__frost"></div>
+    <!-- Icons: Lucide, licensed under assets/licenses/lucide.txt -->
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="top" id="top">
+      <a class="top__brand" href="#top">&lt;Crazyfire/&gt;</a>
+    </header>
+
+    <div class="bar">
+      <nav class="nav" aria-label="Sections" data-label="sections">
+        <a class="nav__link" href="#about"
+          ><span class="lang" lang="en">Experience</span
+          ><span class="lang" lang="zh-TW">經歷</span></a
+        >
+        <a class="nav__link" href="#projects"
+          ><span class="lang" lang="en">Projects &amp; Papers</span
+          ><span class="lang" lang="zh-TW">專案研究與論文</span></a
+        >
+        <a class="nav__link" href="#speaking"
+          ><span class="lang" lang="en">Speaking</span
+          ><span class="lang" lang="zh-TW">演講與授課經驗</span></a
+        >
+      </nav>
+      <div
+        class="langswitch"
+        role="group"
+        aria-label="Language"
+        data-label="language"
+      >
+        <a
+          class="langswitch__option"
+          href="?lang=en"
+          hreflang="en"
+          lang="en"
+          data-lang-option="en"
+          >EN</a
+        >
+        <a
+          class="langswitch__option"
+          href="?lang=zh-tw"
+          hreflang="zh-TW"
+          lang="zh-TW"
+          data-lang-option="zh-TW"
+          >中文</a
+        >
+      </div>
     </div>
 
-    <div class="home">
-      <header class="masthead">
-        <a class="masthead__logo" href="#">&lt;Crazyfire/&gt;</a>
-        <div class="langswitch" role="group" aria-label="Language">
-          <a
-            class="langswitch__option"
-            href="?lang=en"
-            hreflang="en"
-            data-lang-option="en"
-            >EN</a
-          >
-          <a
-            class="langswitch__option"
-            href="?lang=zh-tw"
-            hreflang="zh-TW"
-            lang="zh-TW"
-            data-lang-option="zh-TW"
-            >中文</a
-          >
-        </div>
-      </header>
-
-      <div class="intro">
-        <p class="intro__greeting">
+    <main>
+      <section class="cover">
+        <div class="cover__body">
           <img
-            class="intro__avatar"
+            class="avatar"
             src="images/avatar.png"
-            width="76"
-            height="76"
+            width="96"
+            height="96"
             alt="Crazyfire Lee"
           />
-          <span class="intro__hello">Hi, I'm Crazyfire.</span>
-        </p>
-        <h1 class="intro__name">Crazyfire<br />Lee</h1>
-        <div class="intro__tagline">
-          <p class="intro__role">
-            <span class="lang" lang="en"
-              >Research Engineer at TRAPA Security.</span
-            ><span class="lang" lang="zh-TW">TRAPA Security 研發工程師。</span>
-          </p>
-          <p class="intro__where">Taipei, Taiwan · ML / Web / InfoSec</p>
-        </div>
-      </div>
-
-      <nav class="index" aria-label="Sections">
-        <ol class="index__list" role="list">
-          <li class="index__item" data-section="about">
-            <a class="index__link" href="#about">
-              <span class="index__num" aria-hidden="true"></span>
-              <span class="index__title"
-                ><span class="lang" lang="en">About</span
-                ><span class="lang" lang="zh-TW">關於我</span></span
-              >
-              <span class="index__desc"
-                ><span class="lang" lang="en"
-                  >Experience · Education · Skills</span
+          <h1 class="cover__name">Crazyfire Lee</h1>
+          <div class="cover__foot">
+            <div>
+              <p class="cover__role">
+                <span class="lang" lang="en"
+                  >Research Engineer at TRAPA Security.</span
                 ><span class="lang" lang="zh-TW"
-                  >工作經歷 · 學歷 · 技術能力</span
-                ></span
+                  >TRAPA Security 研發工程師。</span
+                >
+              </p>
+              <p class="cover__where">Taipei, Taiwan · ML / Web / InfoSec</p>
+            </div>
+            <div class="cover__actions">
+              <a class="button" href="mailto:me@crazyfirelee.tw"
+                ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg
+                ><span class="lang" lang="en">Email me</span
+                ><span class="lang" lang="zh-TW">寄信給我</span></a
               >
-              <span class="index__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="index__item" data-section="projects">
-            <a class="index__link" href="#projects">
-              <span class="index__num" aria-hidden="true"></span>
-              <span class="index__title"
-                ><span class="lang" lang="en">Projects &amp; Papers</span
-                ><span class="lang" lang="zh-TW">專案研究與論文</span></span
-              >
-              <span class="index__desc"
-                ><span class="lang" lang="en">7 entries</span
-                ><span class="lang" lang="zh-TW">7 筆</span></span
-              >
-              <span class="index__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="index__item" data-section="speaking">
-            <a class="index__link" href="#speaking">
-              <span class="index__num" aria-hidden="true"></span>
-              <span class="index__title"
-                ><span class="lang" lang="en">Speaking</span
-                ><span class="lang" lang="zh-TW">演講與授課經驗</span></span
-              >
-              <span class="index__desc"
-                ><span class="lang" lang="en">10 entries · 2022–2025</span
-                ><span class="lang" lang="zh-TW">10 筆 · 2022–2025</span></span
-              >
-              <span class="index__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li class="index__item" data-external>
-            <a
-              class="index__link"
-              href="https://blog.crazyfirelee.tw"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="index__num" aria-hidden="true"></span>
-              <span class="index__title"
-                ><span class="lang" lang="en">Writing</span
-                ><span class="lang" lang="zh-TW">文章</span></span
-              >
-              <span class="index__desc">blog.crazyfirelee.tw ↗</span>
-              <span class="index__arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ol>
-      </nav>
-
-      <footer class="colophon">
-        <div class="colophon__links">
-          <a
-            class="colophon__link"
-            href="https://blog.crazyfirelee.tw"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Blog ↗</a
-          >
-          <a
-            class="colophon__link"
-            href="https://github.com/fdff87554"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub ↗</a
-          >
-          <a
-            class="colophon__link"
-            href="https://www.linkedin.com/in/crazyfirelee221/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn ↗</a
-          >
-          <a class="colophon__link" href="mailto:me@crazyfirelee.tw">Email</a>
+              <ul class="links" role="list">
+                <li>
+                  <a
+                    class="links__link"
+                    href="https://blog.crazyfirelee.tw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"
+                      />
+                      <path d="M18 14h-8" />
+                      <path d="M15 18h-5" />
+                      <path d="M10 6h8v4h-8V6Z" /></svg
+                    ><span class="lang" lang="en">Blog</span
+                    ><span class="lang" lang="zh-TW">部落格</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="links__link"
+                    href="https://github.com/fdff87554"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                      />
+                      <path d="M9 18c-4.51 2-5-2-7-2" /></svg
+                    >GitHub</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="links__link"
+                    href="https://www.linkedin.com/in/crazyfirelee221/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                      />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" /></svg
+                    >LinkedIn</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <p class="colophon__note">
-          <span class="colophon__range">1–4</span>
-          <span class="lang" lang="en">to open</span
-          ><span class="lang" lang="zh-TW">開啟</span>
-          · © 2026 CRAZYFIRE LEE
-        </p>
-      </footer>
-    </div>
+      </section>
 
-    <!-- Drawer scrim; click target for closing. JS-only, hidden without JS -->
-    <div class="scrim js-only" data-close></div>
-
-    <main class="sections">
-      <section class="panel" id="about" aria-labelledby="about-title" data-tabs>
-        <!-- Drawer chrome. Filled by main.js; hidden without JS -->
-        <header class="panel__bar js-only">
-          <p class="panel__id">
-            <span class="panel__num" aria-hidden="true"></span>
-            <span class="panel__label"></span>
-          </p>
-          <p class="panel__steps">
-            <button type="button" class="panel__step" data-step="prev">
-              <span class="panel__stepnum"></span> ←
-            </button>
-            <button type="button" class="panel__step" data-step="next">
-              → <span class="panel__stepnum"></span>
-            </button>
-            <button type="button" class="panel__close" data-close>✕</button>
-          </p>
-        </header>
-        <div class="tabs js-only" role="tablist" aria-labelledby="about-title">
-          <button
-            type="button"
-            class="tabs__tab"
-            role="tab"
-            id="tab-experience"
-            aria-controls="group-experience"
-          >
-            <span class="lang" lang="en">Experience</span
-            ><span class="lang" lang="zh-TW">工作經歷</span>
-          </button>
-          <button
-            type="button"
-            class="tabs__tab"
-            role="tab"
-            id="tab-activities"
-            aria-controls="group-activities"
-          >
-            <span class="lang" lang="en">Activities</span
-            ><span class="lang" lang="zh-TW">社群活動</span>
-          </button>
-          <button
-            type="button"
-            class="tabs__tab"
-            role="tab"
-            id="tab-education"
-            aria-controls="group-education"
-          >
-            <span class="lang" lang="en">Education</span
-            ><span class="lang" lang="zh-TW">學歷</span>
-          </button>
-          <button
-            type="button"
-            class="tabs__tab"
-            role="tab"
-            id="tab-skills"
-            aria-controls="group-skills"
-          >
-            <span class="lang" lang="en">Skills</span
-            ><span class="lang" lang="zh-TW">技術能力</span>
-          </button>
-        </div>
-        <div class="panel__body">
-          <h2 class="panel__title" id="about-title">
-            <span class="lang" lang="en">About</span
-            ><span class="lang" lang="zh-TW">關於我</span>
-          </h2>
-          <!-- Legacy per-language links, kept as real scroll anchors -->
-          <span id="intro_en" class="anchor"></span>
-          <span id="intro_zhtw" class="anchor"></span>
-
-          <div
-            class="group"
-            id="group-experience"
-            role="tabpanel"
-            aria-labelledby="tab-experience"
-            tabindex="0"
-          >
-            <h3 class="panel__group">
+      <div class="page">
+        <section class="part" id="about">
+          <!-- Links published before the two languages shared one page -->
+          <span id="intro_en"></span><span id="intro_zhtw"></span>
+          <div class="group" id="group-experience">
+            <h2 class="group__title">
               <span class="lang" lang="en">Experience</span
               ><span class="lang" lang="zh-TW">工作經歷</span>
-            </h3>
-            <ol class="timeline" role="list" data-group="experience">
-              <li class="timeline__item timeline__item--current">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Aug. 2026 - Present</span
-                  ><span class="lang" lang="zh-TW">2026年8月 - 現在</span>
-                </p>
-                <p class="entry__title">
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en">Research Engineer</span
                   ><span class="lang" lang="zh-TW">研發工程師</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">TRAPA Security</span
-                  ><span class="lang" lang="zh-TW">菱鏡 (TRAPA Security)</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">TRAPA Security</span
+                    ><span class="lang" lang="zh-TW"
+                      >菱鏡 (TRAPA Security)</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date row__date--now">
+                  <span class="lang" lang="en">Aug. 2026 - Present</span
+                  ><span class="lang" lang="zh-TW">2026年8月 - 至今</span>
                 </p>
               </li>
-              <li class="timeline__item">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Apr. 2025 - Aug. 2026</span
-                  ><span class="lang" lang="zh-TW">2025年4月 - 2026年8月</span>
-                </p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Threat Research Team Software Engineer</span
                   ><span class="lang" lang="zh-TW">威脅研究團隊軟體工程師</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">TXOne Networks Inc.</span
-                  ><span class="lang" lang="zh-TW"
-                    >睿控網安 (TXOne Networks)</span
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">TXOne Networks Inc.</span
+                    ><span class="lang" lang="zh-TW"
+                      >睿控網安 (TXOne Networks)</span
+                    ></span
                   >
                 </p>
-              </li>
-              <li class="timeline__item">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Apr. 2023 - Sept. 2024</span
-                  ><span class="lang" lang="zh-TW">2023年4月 - 2024年9月</span>
+                <p class="row__date">
+                  <span class="lang" lang="en">Apr. 2025 - Aug. 2026</span
+                  ><span class="lang" lang="zh-TW">2025年4月 - 2026年8月</span>
                 </p>
-                <p class="entry__title">
+              </li>
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Threat Signature Research Team Intern</span
                   ><span class="lang" lang="zh-TW">威脅情資研究實習生</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">TXOne Networks Inc.</span
-                  ><span class="lang" lang="zh-TW"
-                    >睿控網安 (TXOne Networks)</span
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">TXOne Networks Inc.</span
+                    ><span class="lang" lang="zh-TW"
+                      >睿控網安 (TXOne Networks)</span
+                    ></span
                   >
                 </p>
-              </li>
-              <li class="timeline__item">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Mar. 2022 - Jul. 2022</span
-                  ><span class="lang" lang="zh-TW">2022年3月 - 2022年7月</span>
+                <p class="row__date">
+                  <span class="lang" lang="en">Apr. 2023 - Sept. 2024</span
+                  ><span class="lang" lang="zh-TW">2023年4月 - 2024年9月</span>
                 </p>
-                <p class="entry__title">
+              </li>
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >AI Development Assistant Engineer (Intern)</span
                   ><span class="lang" lang="zh-TW"
                     >AI開發助理工程師（實習）</span
                   >
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en"
-                    >Wiwynn - AI &amp; Data Development Department</span
-                  ><span class="lang" lang="zh-TW"
-                    >緯穎科技服務 - AI與數據智慧開發部</span
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Wiwynn - AI &amp; Data Development Department</span
+                    ><span class="lang" lang="zh-TW"
+                      >緯穎科技服務 - AI與數據智慧開發部</span
+                    ></span
                   >
                 </p>
-              </li>
-              <li class="timeline__item">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Jun. 2021 - Feb. 2022</span
-                  ><span class="lang" lang="zh-TW">2021年6月 - 2022年2月</span>
+                <p class="row__date">
+                  <span class="lang" lang="en">Mar. 2022 - Jul. 2022</span
+                  ><span class="lang" lang="zh-TW">2022年3月 - 2022年7月</span>
                 </p>
-                <p class="entry__title">
+              </li>
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Deep Learning Teaching Assistant</span
                   ><span class="lang" lang="zh-TW">深度學習課程助教</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en"
-                    >Fu Jen Catholic University - Department of Computer
-                    Science</span
-                  ><span class="lang" lang="zh-TW">輔仁大學資訊工程學系</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Fu Jen Catholic University - Department of Computer
+                      Science</span
+                    ><span class="lang" lang="zh-TW"
+                      >輔仁大學資訊工程學系</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">
+                  <span class="lang" lang="en">Jun. 2021 - Feb. 2022</span
+                  ><span class="lang" lang="zh-TW">2021年6月 - 2022年2月</span>
                 </p>
               </li>
-              <li class="timeline__item">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Jul. 2020 - Aug. 2020</span
-                  ><span class="lang" lang="zh-TW">2020年7月 - 2020年8月</span>
-                </p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Smart Manufacturing Transformation Intern</span
                   ><span class="lang" lang="zh-TW">智慧製造轉型實習生</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en"
-                    >AUO Corporation - A+ Summer Internship Program</span
-                  ><span class="lang" lang="zh-TW"
-                    >友達光電 - A+ 暑期實習計畫</span
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >AUO Corporation - A+ Summer Internship Program</span
+                    ><span class="lang" lang="zh-TW"
+                      >友達光電 - A+ 暑期實習計畫</span
+                    ></span
                   >
+                </p>
+                <p class="row__date">
+                  <span class="lang" lang="en">Jul. 2020 - Aug. 2020</span
+                  ><span class="lang" lang="zh-TW">2020年7月 - 2020年8月</span>
                 </p>
               </li>
             </ol>
           </div>
-
-          <div
-            class="group"
-            id="group-activities"
-            role="tabpanel"
-            aria-labelledby="tab-activities"
-            tabindex="0"
-          >
-            <h3 class="panel__group">
+          <div class="group" id="group-activities">
+            <h2 class="group__title">
               <span class="lang" lang="en">Activities</span
               ><span class="lang" lang="zh-TW">社群活動</span>
-            </h3>
-            <ol class="entries" role="list" data-group="activities">
-              <li class="entry">
-                <p class="entry__date">
-                  <span class="lang" lang="en">2026 - Present</span
-                  ><span class="lang" lang="zh-TW">2026 - 至今</span>
-                </p>
-                <p class="entry__title">
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >HITCON (Hacks In Taiwan Conference)</span
                   ><span class="lang" lang="zh-TW">台灣駭客年會（HITCON）</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">Vice General Coordinator</span
-                  ><span class="lang" lang="zh-TW">副召集人</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">Vice General Coordinator</span
+                    ><span class="lang" lang="zh-TW">副召集人</span></span
+                  >
+                </p>
+                <p class="row__date row__date--now">
+                  <span class="lang" lang="en">2026 - Present</span
+                  ><span class="lang" lang="zh-TW">2026 - 至今</span>
                 </p>
               </li>
-              <li class="entry">
-                <p class="entry__date">2025</p>
-                <p class="entry__title">HITCON Cyber Range</p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">Administrative Team Member</span
-                  ><span class="lang" lang="zh-TW">行政團隊成員</span>
+              <li class="row">
+                <p class="row__title">HITCON Cyber Range</p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Administrative Team Member</span
+                    ><span class="lang" lang="zh-TW">行政團隊成員</span></span
+                  >
                 </p>
+                <p class="row__date">2025</p>
               </li>
-              <li class="entry">
-                <p class="entry__date">2022 - 2024</p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >AIS3 Junior (Advanced Information Security Summer
                     School)</span
@@ -445,29 +364,33 @@
                     >教育部資安人才培育計畫（AIS3 Junior）</span
                   >
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en"
-                    >Speaker / Teaching Assistant</span
-                  ><span class="lang" lang="zh-TW">講師 / 助教</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Speaker / Teaching Assistant</span
+                    ><span class="lang" lang="zh-TW">講師 / 助教</span></span
+                  >
                 </p>
+                <p class="row__date">2022 - 2024</p>
               </li>
-              <li class="entry">
-                <p class="entry__date">
-                  <span class="lang" lang="en">2022 - Present</span
-                  ><span class="lang" lang="zh-TW">2022 - 至今</span>
-                </p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en">OPass Android</span
                   ><span class="lang" lang="zh-TW">OPass Android 開源專案</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">Co-maintainer</span
-                  ><span class="lang" lang="zh-TW">共同維護者</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">Co-maintainer</span
+                    ><span class="lang" lang="zh-TW">共同維護者</span></span
+                  >
+                </p>
+                <p class="row__date row__date--now">
+                  <span class="lang" lang="en">2022 - Present</span
+                  ><span class="lang" lang="zh-TW">2022 - 至今</span>
                 </p>
               </li>
-              <li class="entry">
-                <p class="entry__date">2019 - 2020</p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >NISRA (Networks and Information Security Research
                     Association)</span
@@ -475,412 +398,396 @@
                     >輔大資訊安全研究會（NISRA）</span
                   >
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">Vice President</span
-                  ><span class="lang" lang="zh-TW">副會長</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">Vice President</span
+                    ><span class="lang" lang="zh-TW">副會長</span></span
+                  >
                 </p>
+                <p class="row__date">2019 - 2020</p>
               </li>
             </ol>
           </div>
-
-          <div
-            class="group"
-            id="group-education"
-            role="tabpanel"
-            aria-labelledby="tab-education"
-            tabindex="0"
-          >
-            <h3 class="panel__group">
+          <div class="group" id="group-education">
+            <h2 class="group__title">
               <span class="lang" lang="en">Education</span
               ><span class="lang" lang="zh-TW">學歷</span>
-            </h3>
-            <ol class="entries" role="list" data-group="education">
-              <li class="entry">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Sept. 2022 - Jun. 2024</span
-                  ><span class="lang" lang="zh-TW">2022年9月 - 2024年6月</span>
-                </p>
-                <p class="entry__title">
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Master's Degree in Institute of Information Security</span
                   ><span class="lang" lang="zh-TW">資訊安全研究所 碩士</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en"
-                    >National Tsing Hua University</span
-                  ><span class="lang" lang="zh-TW">國立清華大學</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >National Tsing Hua University</span
+                    ><span class="lang" lang="zh-TW">國立清華大學</span></span
+                  >
+                </p>
+                <p class="row__date">
+                  <span class="lang" lang="en">Sept. 2022 - Jun. 2024</span
+                  ><span class="lang" lang="zh-TW">2022年9月 - 2024年6月</span>
                 </p>
               </li>
-              <li class="entry">
-                <p class="entry__date">
-                  <span class="lang" lang="en">Sept. 2018 - Jun. 2022</span
-                  ><span class="lang" lang="zh-TW">2018年9月 - 2022年6月</span>
-                </p>
-                <p class="entry__title">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Bachelor's Degree in Computer Science and Information
                     Engineering</span
                   ><span class="lang" lang="zh-TW">資訊工程學系 學士</span>
                 </p>
-                <p class="entry__org">
-                  <span class="lang" lang="en">Fu Jen Catholic University</span
-                  ><span class="lang" lang="zh-TW">天主教輔仁大學</span>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Fu Jen Catholic University</span
+                    ><span class="lang" lang="zh-TW">天主教輔仁大學</span></span
+                  >
+                </p>
+                <p class="row__date">
+                  <span class="lang" lang="en">Sept. 2018 - Jun. 2022</span
+                  ><span class="lang" lang="zh-TW">2018年9月 - 2022年6月</span>
                 </p>
               </li>
             </ol>
           </div>
-
-          <div
-            class="group"
-            id="group-skills"
-            role="tabpanel"
-            aria-labelledby="tab-skills"
-            tabindex="0"
-          >
-            <h3 class="panel__group">
+          <div class="group" id="group-skills">
+            <h2 class="group__title">
               <span class="lang" lang="en">Technical Skills</span
               ><span class="lang" lang="zh-TW">技術能力</span>
-            </h3>
-            <div class="skills" data-group="skills">
-              <div class="skills__group">
-                <p class="skills__name">
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en">Deep Learning</span
                   ><span class="lang" lang="zh-TW">深度學習</span>
                 </p>
-                <ul class="skills__list" role="list">
-                  <li>TensorFlow</li>
-                  <li>PyTorch</li>
-                </ul>
-              </div>
-              <div class="skills__group">
-                <p class="skills__name">
+                <p class="row__sub">
+                  <span class="row__part">TensorFlow</span>
+                  <span class="row__part">PyTorch</span>
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
                   <span class="lang" lang="en"
                     >Development &amp; Project Management</span
                   ><span class="lang" lang="zh-TW">開發與專案管理</span>
                 </p>
-                <ul class="skills__list" role="list">
-                  <li>NextJS</li>
-                  <li>ReactJS</li>
-                  <li>Docker</li>
-                  <li>Kubernetes</li>
-                </ul>
-              </div>
-            </div>
+                <p class="row__sub">
+                  <span class="row__part">NextJS</span>
+                  <span class="row__part">ReactJS</span>
+                  <span class="row__part">Docker</span>
+                  <span class="row__part">Kubernetes</span>
+                </p>
+              </li>
+            </ol>
           </div>
-        </div>
-      </section>
-
-      <section class="panel" id="projects" aria-labelledby="projects-title">
-        <!-- Drawer chrome. Filled by main.js; hidden without JS -->
-        <header class="panel__bar js-only">
-          <p class="panel__id">
-            <span class="panel__num" aria-hidden="true"></span>
-            <span class="panel__label"></span>
-          </p>
-          <p class="panel__steps">
-            <button type="button" class="panel__step" data-step="prev">
-              <span class="panel__stepnum"></span> ←
-            </button>
-            <button type="button" class="panel__step" data-step="next">
-              → <span class="panel__stepnum"></span>
-            </button>
-            <button type="button" class="panel__close" data-close>✕</button>
-          </p>
-        </header>
-        <div class="panel__body">
-          <h2 class="panel__title" id="projects-title">
-            <span class="lang" lang="en">Projects &amp; Papers</span
-            ><span class="lang" lang="zh-TW">專案研究與論文</span>
-          </h2>
-          <ol class="entries" role="list" data-group="projects">
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Enhancing AI Model Training Efficiency through Distributed
-                  GPU Management</span
-                ><span class="lang" lang="zh-TW"
-                  >透過分散式 GPU 管理提升 AI 模型訓練效率</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en"
-                  >Master's thesis from National Tsing Hua University 2024</span
-                ><span class="lang" lang="zh-TW"
-                  >國立清華大學 2024 碩士論文</span
-                >
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                Evolutionary KMeans for Industrial Control Anomaly Detection
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">ARIS 2023 Research Paper</span
-                ><span class="lang" lang="zh-TW">ARIS 2023 研究論文</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Classifier and Clusterer Combine Method Research</span
-                ><span class="lang" lang="zh-TW"
-                  >分類與分群模型結合方法研究</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en"
-                  >Wiwynn Corporation Internal Project</span
-                ><span class="lang" lang="zh-TW">緯穎科技服務內部專案</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Unsupervised Learning in Industrial Control Security</span
-                ><span class="lang" lang="zh-TW"
-                  >工業控制安全之非監督式學習應用</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en"
-                  >AIS3 Critical Infrastructure Group Project, 2021</span
-                ><span class="lang" lang="zh-TW"
-                  >AIS3 關鍵基礎設施組專題, 2021</span
-                >
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Time Series Prediction for ICS Anomaly Detection</span
-                ><span class="lang" lang="zh-TW"
-                  >工控系統時序預測異常檢測研究</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en"
-                  >Bionic Computing Course Project, 2021</span
-                ><span class="lang" lang="zh-TW">仿生計算課程專題, 2021</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Deep Learning for Hidden Watermarking</span
-                ><span class="lang" lang="zh-TW"
-                  >深度學習於隱藏式浮水印之應用</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en"
-                  >Fu Jen Catholic University Graduation Project</span
-                ><span class="lang" lang="zh-TW">輔仁大學畢業專題</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Security Vulnerability Lab Environment</span
-                ><span class="lang" lang="zh-TW">資安漏洞靶機環境建置</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">NISRA Training Platform</span
-                ><span class="lang" lang="zh-TW">NISRA 教學平台</span>
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="panel" id="speaking" aria-labelledby="speaking-title">
-        <!-- Drawer chrome. Filled by main.js; hidden without JS -->
-        <header class="panel__bar js-only">
-          <p class="panel__id">
-            <span class="panel__num" aria-hidden="true"></span>
-            <span class="panel__label"></span>
-          </p>
-          <p class="panel__steps">
-            <button type="button" class="panel__step" data-step="prev">
-              <span class="panel__stepnum"></span> ←
-            </button>
-            <button type="button" class="panel__step" data-step="next">
-              → <span class="panel__stepnum"></span>
-            </button>
-            <button type="button" class="panel__close" data-close>✕</button>
-          </p>
-        </header>
-        <div class="panel__body">
-          <h2 class="panel__title" id="speaking-title">
-            <span class="lang" lang="en">Speaking</span
-            ><span class="lang" lang="zh-TW">演講與授課經驗</span>
-          </h2>
-          <ol class="entries" role="list" data-group="speaking">
-            <li class="entry">
-              <p class="entry__date">2025</p>
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Financial Industry Cybersecurity Workshop</span
-                ><span class="lang" lang="zh-TW">金融業資安研習</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >AI Cybersecurity for Everyone: New Generation Cybersecurity
-                  Challenges</span
-                ><span class="lang" lang="zh-TW"
-                  >AI 資安你我他，新世代的資安問題</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2025</p>
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >AIS3 2025 Alumni Sharing Session</span
-                ><span class="lang" lang="zh-TW">AIS3 2025 校友分享會</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >The Path of Cybersecurity: Are You Ready?</span
-                ><span class="lang" lang="zh-TW"
-                  >資安這條路，你準備好了嗎？</span
-                >
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2025</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">CHJHS Cybersecurity Workshop</span
-                ><span class="lang" lang="zh-TW">CHJHS 資安工作坊</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >Unveiling the Mysteries of Hackers</span
-                ><span class="lang" lang="zh-TW">揭開駭客的神秘面紗</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2024</p>
-              <p class="entry__title">
-                <span class="lang" lang="en"
-                  >Financial Industry Cybersecurity Workshop</span
-                ><span class="lang" lang="zh-TW">金融業資安研習</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >Introduction to AI and AI Security</span
-                ><span class="lang" lang="zh-TW">AI 導論與 AI 資訊安全</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2024</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">AIS3 Junior Program</span
-                ><span class="lang" lang="zh-TW">教育部資安人才培育計畫</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >Introduction to Information Security and AI</span
-                ><span class="lang" lang="zh-TW">資訊安全與人工智慧概論</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2024</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">Fushing Senior High School</span
-                ><span class="lang" lang="zh-TW">復興實驗高級中學</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >Network Security and Cybersecurity Workshop</span
-                ><span class="lang" lang="zh-TW">資安與網路安全工作坊</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2024</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">Yungping High School</span
-                ><span class="lang" lang="zh-TW">永平高級中學</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en"
-                  >Introduction to Cybersecurity World</span
-                ><span class="lang" lang="zh-TW">資訊安全世界導論</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Guest Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2024</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">NISRA Workshop</span
-                ><span class="lang" lang="zh-TW">輔大資訊安全研究會</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en">VPN Security Challenge</span
-                ><span class="lang" lang="zh-TW">VPN 資安挑戰賽</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2023</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">AIS3 Club</span
-                ><span class="lang" lang="zh-TW">AIS3 社群講座</span>
-              </p>
-              <p class="entry__topic">
-                <span class="lang" lang="en">Web Security Workshop</span
-                ><span class="lang" lang="zh-TW">網頁安全實務工作坊</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Speaker</span
-                ><span class="lang" lang="zh-TW">講師</span>
-              </p>
-            </li>
-            <li class="entry">
-              <p class="entry__date">2022 - 2023</p>
-              <p class="entry__title">
-                <span class="lang" lang="en">AIS3 Junior Program</span
-                ><span class="lang" lang="zh-TW">教育部資安人才培育計畫</span>
-              </p>
-              <p class="entry__org">
-                <span class="lang" lang="en">Teaching Assistant</span
-                ><span class="lang" lang="zh-TW">助教</span>
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
+        </section>
+        <section class="part" id="projects">
+          <div class="group">
+            <h2 class="group__title">
+              <span class="lang" lang="en">Projects &amp; Papers</span
+              ><span class="lang" lang="zh-TW">專案研究與論文</span>
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Enhancing AI Model Training Efficiency through Distributed
+                    GPU Management</span
+                  ><span class="lang" lang="zh-TW"
+                    >透過分散式 GPU 管理提升 AI 模型訓練效率</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Master's thesis from National Tsing Hua University
+                      2024</span
+                    ><span class="lang" lang="zh-TW"
+                      >國立清華大學 2024 碩士論文</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title" lang="en">
+                  Evolutionary KMeans for Industrial Control Anomaly Detection
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">ARIS 2023 Research Paper</span
+                    ><span class="lang" lang="zh-TW"
+                      >ARIS 2023 研究論文</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Classifier and Clusterer Combine Method Research</span
+                  ><span class="lang" lang="zh-TW"
+                    >分類與分群模型結合方法研究</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Wiwynn Corporation Internal Project</span
+                    ><span class="lang" lang="zh-TW"
+                      >緯穎科技服務內部專案</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Unsupervised Learning in Industrial Control Security</span
+                  ><span class="lang" lang="zh-TW"
+                    >工業控制安全之非監督式學習應用</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >AIS3 Critical Infrastructure Group Project, 2021</span
+                    ><span class="lang" lang="zh-TW"
+                      >AIS3 關鍵基礎設施組專題, 2021</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Time Series Prediction for ICS Anomaly Detection</span
+                  ><span class="lang" lang="zh-TW"
+                    >工控系統時序預測異常檢測研究</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Bionic Computing Course Project, 2021</span
+                    ><span class="lang" lang="zh-TW"
+                      >仿生計算課程專題, 2021</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Deep Learning for Hidden Watermarking</span
+                  ><span class="lang" lang="zh-TW"
+                    >深度學習於隱藏式浮水印之應用</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Fu Jen Catholic University Graduation Project</span
+                    ><span class="lang" lang="zh-TW"
+                      >輔仁大學畢業專題</span
+                    ></span
+                  >
+                </p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Security Vulnerability Lab Environment</span
+                  ><span class="lang" lang="zh-TW">資安漏洞靶機環境建置</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">NISRA Training Platform</span
+                    ><span class="lang" lang="zh-TW">NISRA 教學平台</span></span
+                  >
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section class="part" id="speaking">
+          <div class="group">
+            <h2 class="group__title">
+              <span class="lang" lang="en">Speaking</span
+              ><span class="lang" lang="zh-TW">演講與授課經驗</span>
+            </h2>
+            <ol class="rows" role="list">
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >AI Cybersecurity for Everyone: New Generation Cybersecurity
+                    Challenges</span
+                  ><span class="lang" lang="zh-TW"
+                    >AI 資安你我他，新世代的資安問題</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Financial Industry Cybersecurity Workshop</span
+                    ><span class="lang" lang="zh-TW">金融業資安研習</span></span
+                  >
+                </p>
+                <p class="row__date">2025</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >The Path of Cybersecurity: Are You Ready?</span
+                  ><span class="lang" lang="zh-TW"
+                    >資安這條路，你準備好了嗎？</span
+                  >
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >AIS3 2025 Alumni Sharing Session</span
+                    ><span class="lang" lang="zh-TW"
+                      >AIS3 2025 校友分享會</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">2025</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Unveiling the Mysteries of Hackers</span
+                  ><span class="lang" lang="zh-TW">揭開駭客的神秘面紗</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >CHJHS Cybersecurity Workshop</span
+                    ><span class="lang" lang="zh-TW"
+                      >CHJHS 資安工作坊</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">2025</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Introduction to AI and AI Security</span
+                  ><span class="lang" lang="zh-TW">AI 導論與 AI 資訊安全</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Financial Industry Cybersecurity Workshop</span
+                    ><span class="lang" lang="zh-TW">金融業資安研習</span></span
+                  >
+                </p>
+                <p class="row__date">2024</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Introduction to Information Security and AI</span
+                  ><span class="lang" lang="zh-TW">資訊安全與人工智慧概論</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">AIS3 Junior Program</span
+                    ><span class="lang" lang="zh-TW"
+                      >教育部資安人才培育計畫</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">2024</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Network Security and Cybersecurity Workshop</span
+                  ><span class="lang" lang="zh-TW">資安與網路安全工作坊</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en"
+                      >Fushing Senior High School</span
+                    ><span class="lang" lang="zh-TW"
+                      >復興實驗高級中學</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">2024</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en"
+                    >Introduction to Cybersecurity World</span
+                  ><span class="lang" lang="zh-TW">資訊安全世界導論</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">Yungping High School</span
+                    ><span class="lang" lang="zh-TW">永平高級中學</span></span
+                  >
+                </p>
+                <p class="row__date">2024</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en">VPN Security Challenge</span
+                  ><span class="lang" lang="zh-TW">VPN 資安挑戰賽</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">NISRA Workshop</span
+                    ><span class="lang" lang="zh-TW"
+                      >輔大資訊安全研究會</span
+                    ></span
+                  >
+                </p>
+                <p class="row__date">2024</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en">Web Security Workshop</span
+                  ><span class="lang" lang="zh-TW">網頁安全實務工作坊</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">AIS3 Club</span
+                    ><span class="lang" lang="zh-TW">AIS3 社群講座</span></span
+                  >
+                </p>
+                <p class="row__date">2023</p>
+              </li>
+              <li class="row">
+                <p class="row__title">
+                  <span class="lang" lang="en">AIS3 Junior Program</span
+                  ><span class="lang" lang="zh-TW">教育部資安人才培育計畫</span>
+                </p>
+                <p class="row__sub">
+                  <span class="row__part"
+                    ><span class="lang" lang="en">Teaching Assistant</span
+                    ><span class="lang" lang="zh-TW">助教</span></span
+                  >
+                </p>
+                <p class="row__date">2022 - 2023</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <script src="assets/js/main.js" defer></script>
+    <footer class="closing">
+      <a class="closing__mail" href="mailto:me@crazyfirelee.tw"
+        >me@crazyfirelee.tw</a
+      >
+      <p class="closing__copyright">© 2026 Crazyfire Lee</p>
+    </footer>
   </body>
 </html>
